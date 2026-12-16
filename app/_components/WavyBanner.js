@@ -1,94 +1,95 @@
 "use client";
 
-import { useState, useRef, useEffect } from 'react';
+import { Fragment, useEffect, useRef, useState } from "react";
+
+const LINKS = [
+  { label: "Check out my Codolio Profile", href: "https://codolio.com/profile/lax" },
+  { label: "Terminal Portfolio!", href: "https://www.laxita.dev/" },
+  { label: "Gnome Extensions", href: "https://extensions.gnome.org/accounts/profile/laxitajain" },
+];
+
+const REPEAT = 40;
+const GAP = " ".repeat(10);
+const FADE_MS = 1000; // keep in sync with duration-1000 on <text>
+
+// One wave = 720 units wide. The path spans 7 waves (-1440 → 3600) so the
+// text can scroll left by 4 waves without running off the visible 0–1440 area.
+const WAVE = 720;
+const START_X = -1440;
+const WAVE_COUNT = 7;
+const MID_Y = 60;
+const AMPLITUDE = 40;
+
+const WAVE_PATH =
+  `M ${START_X},${MID_Y} ` +
+  Array.from({ length: WAVE_COUNT }, (_, i) => {
+    const x = START_X + i * WAVE;
+    const cx = x + WAVE / 2;
+    return `C ${cx},${MID_Y + AMPLITUDE} ${cx},${MID_Y - AMPLITUDE} ${x + WAVE},${MID_Y}`;
+  }).join(" ");
 
 export default function WavyBanner() {
-  const [isHovered, setIsHovered] = useState(false);
+  // Stays true for FADE_MS after mouse leave so the text keeps scrolling while it fades out.
   const [isAnimating, setIsAnimating] = useState(false);
   const timeoutRef = useRef(null);
 
+  useEffect(() => () => clearTimeout(timeoutRef.current), []);
+
   const handleMouseEnter = () => {
-    setIsHovered(true);
+    clearTimeout(timeoutRef.current);
     setIsAnimating(true);
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
-    timeoutRef.current = setTimeout(() => {
-      setIsAnimating(false);
-    }, 1000); // Matches the 1000ms transition duration
+    timeoutRef.current = setTimeout(() => setIsAnimating(false), FADE_MS);
   };
 
-  // Cleanup timeout on unmount
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
   return (
-    <div 
+    <div
       className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] overflow-hidden flex items-center justify-center z-10 group"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <svg 
-        viewBox="0 0 1440 120" 
-        className="w-full h-auto min-w-[1440px] drop-shadow-xl" 
+      <svg
+        viewBox="0 0 1440 120"
+        className="w-full h-auto min-w-[1440px] drop-shadow-xl"
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <path 
-            id="wavePath" 
-            d="M -1440,60 C -1080,100 -1080,20 -720,60 C -360,100 -360,20 0,60 C 360,100 360,20 720,60 C 1080,100 1080,20 1440,60 C 1800,100 1800,20 2160,60 C 2520,100 2520,20 2880,60 C 3240,100 3240,20 3600,60" 
-          />
+          <path id="wavePath" d={WAVE_PATH} />
         </defs>
 
-        {/* Thick background stroke acting as the banner */}
-        <use 
-          href="#wavePath" 
-          fill="none" 
-          className="stroke-secondary-70" 
-          strokeWidth="40" 
-        />
+        {/* Thick stroke acting as the banner */}
+        <use href="#wavePath" fill="none" className="stroke-secondary-70" strokeWidth="40" />
 
-        {/* Static Text that animates on hover */}
-        <text className="font-yesteryear text-lg md:text-xl fill-accent-100 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 ease-in-out" dy="5">
+        <text
+          className="font-yesteryear text-lg md:text-xl fill-accent-100 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 ease-in-out"
+          dy="5"
+        >
           <textPath href="#wavePath" startOffset="0">
             {isAnimating && (
-              <animate 
-                attributeName="startOffset" 
-                from="0" 
-                to="-2880" 
-                begin="0s" 
-                dur="40s" 
-                repeatCount="indefinite" 
+              <animate
+                attributeName="startOffset"
+                from="0"
+                to={-4 * WAVE}
+                dur="40s"
+                repeatCount="indefinite"
               />
             )}
-            {[...Array(40)].map((_, i) => (
-              <>
-                <a 
-                  key={i} 
-                  href="https://codolio.com/profile/lax" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hover:fill-white transition-colors duration-300"
+            {Array.from({ length: REPEAT }, (_, i) => (
+              <Fragment key={i}>
+                {LINKS.map(({ label, href }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:fill-white transition-colors duration-300"
                   >
-                  Check out my Codolio Profile ↗ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                </a>
-                <a 
-                  key={i} 
-                  href="https://www.laxita.dev/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hover:fill-white transition-colors duration-300"
-                  >
-                  Terminal Portfolio! ↗ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                </a>
-              </>
+                    {`${label} ↗ ${GAP}`}
+                  </a>
+                ))}
+              </Fragment>
             ))}
           </textPath>
         </text>
