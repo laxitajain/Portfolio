@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.16.0",
     "hamburger-react": "^2.5.2",
     "lucide-react": "^0.513.0",
