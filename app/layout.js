@@ -1,5 +1,6 @@
 import "@/app/_styles/globals.css";
 import Header from "./_components/Header";
+import { Analytics } from "@vercel/analytics/next";
 
 // import { Roboto } from "next/font/google";
 import { Dancing_Script } from "next/font/google";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
           <main className="max-w-7xl  mx-auto w-full">{children}</main>
         </div>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
