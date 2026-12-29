@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { projects } from "@/app/_lib/constants";
@@ -55,6 +56,15 @@ export default function ProjectSlider() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [selectedProject]);
+
   const scrollLeft = () => {
     scrollRef.current?.scrollBy({ left: -500, behavior: "smooth" });
   };
@@ -76,7 +86,7 @@ export default function ProjectSlider() {
     <div className="relative left-1/2 -translate-x-1/2 w-screen max-w-[100vw] group">
       <button
         onClick={scrollLeft}
-        className="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-secondary-50 rounded-full items-center justify-center text-accent-100 hover:scale-110 hover:bg-secondary-30 transition-all opacity-0 group-hover:opacity-100 shadow-lg"
+        className="hidden sm:flex touch:hidden absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-secondary-50 rounded-full items-center justify-center text-accent-100 hover:scale-110 hover:bg-secondary-30 transition-all opacity-0 group-hover:opacity-100 shadow-lg"
         aria-label="Scroll left"
       >
         <ChevronLeft size={26} strokeWidth={3} />
@@ -190,20 +200,21 @@ export default function ProjectSlider() {
 
       <button
         onClick={scrollRight}
-        className="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-secondary-50 rounded-full items-center justify-center text-accent-100 hover:scale-110 hover:bg-secondary-30 transition-all opacity-0 group-hover:opacity-100 shadow-lg"
+        className="hidden sm:flex touch:hidden absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-secondary-50 rounded-full items-center justify-center text-accent-100 hover:scale-110 hover:bg-secondary-30 transition-all opacity-0 group-hover:opacity-100 shadow-lg"
         aria-label="Scroll right"
       >
         <ChevronRight size={26} strokeWidth={3} />
       </button>
 
-      {selectedProject && (
+      {/* Rendered in <body>: the slider is transformed, which would trap a fixed element inside it */}
+      {selectedProject && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[110] touch-none flex items-center justify-center p-4"
           role="presentation"
           onClick={() => setSelectedProject(null)}
         >
           <section
-            className="relative w-full max-w-xl rounded-lg bg-secondary-10 p-6 shadow-2xl sm:p-8"
+            className="relative w-full max-w-xl max-h-[85dvh] overflow-y-auto overscroll-contain touch-pan-y rounded-lg bg-secondary-10 p-6 shadow-2xl sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-description-title"
@@ -211,7 +222,7 @@ export default function ProjectSlider() {
           >
             <button
               type="button"
-              className="absolute right-3 top-3 rounded-full p-2 text-primary-100 transition-colors hover:bg-secondary-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-100"
+              className="absolute right-3 top-3 rounded-full p-[11px] text-primary-100 transition-colors hover:bg-secondary-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-100"
               onClick={() => setSelectedProject(null)}
               aria-label="Close project description"
             >
@@ -223,11 +234,12 @@ export default function ProjectSlider() {
             >
               {selectedProject.title}
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-primary-100 sm:text-base">
+            <p className="mt-5 text-base leading-relaxed text-primary-100 sm:text-base">
               {selectedProject.description}
             </p>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

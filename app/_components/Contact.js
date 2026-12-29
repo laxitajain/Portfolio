@@ -2,7 +2,7 @@ import { socialLinks } from "@/app/_lib/constants";
 
 export default function Contact() {
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8 sm:gap-x-20 max-w-5xl mx-auto my-16 sm:my-20 px-4">
+    <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8 sm:gap-x-20 max-w-5xl mx-auto my-10 sm:my-20 px-4">
       {socialLinks.map((social) => (
         <li key={social.alt}>
           <a

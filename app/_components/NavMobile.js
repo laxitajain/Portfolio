@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlignRight, X } from "lucide-react";
 import { navLinks } from "../_lib/constants";
 import Link from "next/link";
@@ -7,13 +7,32 @@ import { motion, AnimatePresence } from "framer-motion";
 
 function NavMobile() {
   const [isOpen, setOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  // Tapping elsewhere (including starting a scroll) or pressing Escape closes the menu
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (e) => {
+      if (!menuRef.current?.contains(e.target)) setOpen(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   return (
-    <div className="relative">
+    <div ref={menuRef} className="relative">
       <button
         onClick={() => setOpen(!isOpen)}
-        className="p-1 text-[#FFEAD2] hover:text-white transition-all duration-300 hover:scale-110"
+        className="block p-2 -mr-2 text-[#FFEAD2] hover:text-white transition-all duration-300 hover:scale-110"
         aria-label="Toggle Menu"
+        aria-expanded={isOpen}
       >
         {isOpen ? <X size={28} /> : <AlignRight size={28} />}
       </button>

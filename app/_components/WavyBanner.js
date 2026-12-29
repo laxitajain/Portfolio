@@ -32,23 +32,38 @@ export default function WavyBanner() {
   // Stays true for FADE_MS after mouse leave so the text keeps scrolling while it fades out.
   const [isAnimating, setIsAnimating] = useState(false);
   const timeoutRef = useRef(null);
+  const bannerRef = useRef(null);
 
   useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
-  const handleMouseEnter = () => {
+  // Touch devices can't hover, so the text is always visible there and scrolls while on screen.
+  useEffect(() => {
+    const isTouch = window.matchMedia("(hover: none)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isTouch || reduceMotion) return;
+
+    const observer = new IntersectionObserver(([entry]) => setIsAnimating(entry.isIntersecting));
+    observer.observe(bannerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const handlePointerEnter = (e) => {
+    if (e.pointerType !== "mouse") return;
     clearTimeout(timeoutRef.current);
     setIsAnimating(true);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (e) => {
+    if (e.pointerType !== "mouse") return;
     timeoutRef.current = setTimeout(() => setIsAnimating(false), FADE_MS);
   };
 
   return (
     <div
+      ref={bannerRef}
       className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw] overflow-hidden flex items-center justify-center z-10 group"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       <svg
         viewBox="0 0 1440 120"
@@ -63,7 +78,7 @@ export default function WavyBanner() {
         <use href="#wavePath" fill="none" className="stroke-secondary-70" strokeWidth="40" />
 
         <text
-          className="font-yesteryear text-lg md:text-xl fill-accent-100 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 ease-in-out"
+          className="font-yesteryear text-lg md:text-xl fill-accent-100 opacity-0 group-hover:opacity-100 touch:opacity-100 transition-opacity duration-1000 ease-in-out"
           dy="5"
         >
           <textPath href="#wavePath" startOffset="0">

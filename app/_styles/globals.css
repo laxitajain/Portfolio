@@ -58,7 +58,7 @@ body {
     box-sizing: border-box;
     overflow-x: auto;
     overflow-y: hidden;
-    padding-left: 2.5rem;
+    padding-left: 1rem;
   }
 
   .film-strip {
@@ -137,7 +137,7 @@ body {
     display: flex;
     flex-direction: row;
     align-items: center;
-    padding: 1rem 0.75rem 1rem 2.5rem;
+    padding: 1rem 0.75rem;
     gap: 0;
   }
 
@@ -149,10 +149,21 @@ body {
 
   .film-frame {
     flex-shrink: 0;
-    width: 85vw;
+    width: 84vw;
     max-width: 500px;
     padding: 0 0.45rem;
     position: relative;
+  }
+
+  /* Swiping settles on a card; left off for mouse users, whose drag-to-scroll it would fight */
+  @media (hover: none) {
+    .film-reel-viewport {
+      scroll-snap-type: x mandatory;
+    }
+
+    .film-frame {
+      scroll-snap-align: center;
+    }
   }
 
   @media (min-width: 640px) {

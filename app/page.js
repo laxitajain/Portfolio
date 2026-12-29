@@ -9,9 +9,9 @@ import WavyBanner from "./_components/WavyBanner";
 
 export default function Page() {
   return (
-    <main className="mx-auto px-4 sm:px-8 pt-2 pb-12 md:mb-[-126px] min-h-screen md:px-16 space-y-24 sm:space-y-32">
+    <main className="mx-auto px-1 sm:px-8 pt-2 pb-4 sm:pb-12 md:mb-[-126px] min-h-screen md:px-16 space-y-16 sm:space-y-32">
       {/* Home Section */}
-      <section id="home" className="container mx-auto flex flex-col py-12">
+      <section id="home" className="container mx-auto flex flex-col pt-6 pb-4 sm:py-12">
         <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between">
           <div className="flex flex-col justify-center text-center lg:text-left lg:w-1/2 w-full max-w-full">
             <h3 className="mb-6 text-xl sm:text-xl font-bold font-title-big leading-tight lg:text-3xl">
@@ -22,7 +22,7 @@ export default function Page() {
                 </span>
               </span>
             </h3>
-            <p className="mb-6 text-base sm:text-lg md:text-md font-body-1 text-justify font-medium leading-7 text-accent-50">
+            <p className="mb-6 text-base sm:text-lg md:text-md font-body-1 text-left sm:text-justify font-medium leading-7 text-accent-50">
               I&apos;m a 20-year-old software developer. With experience in the MERN stack, my skills in Next.js and backend development have been honed over the past years.
               I like to understand things from the grassroots level and believe that mastering fundamentals is the key to building great systems.
               Solving the minor and major inconveniences in my life using tech learnings gives me serotonin!
@@ -36,7 +36,7 @@ export default function Page() {
               alt="Profile picture"
               width={400}
               height={400}
-              className="rounded-2xl max-w-full h-auto"
+              className="rounded-2xl w-[72vw] max-w-[300px] sm:w-[400px] sm:max-w-full h-auto"
             />
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function Page() {
       </section> */}
 
       {/* Contact Section */}
-      <section id="contact" className="container mx-auto mt-16 pb-24 scroll-mt-24">
+      <section id="contact" className="container mx-auto mt-16 pb-6 sm:pb-24 scroll-mt-24">
         <h2 className="text-4xl sm:text-5xl font-bold font-yesteryear text-accent-400 mb-7 text-center tracking-wider">Reach out</h2>
         {/* <h3 className="text-accent-40 text-center text-lg sm:text-xl mb-8">
           Want to collaborate, have project ideas, or curious about something? Hit

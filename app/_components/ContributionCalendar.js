@@ -9,7 +9,11 @@ export default function ContributionCalendar() {
   // GitHubCalendar only attaches its ref once real data has rendered, so a
   // callback ref tells us when to swap the spinner out.
   const markReady = useCallback((node) => {
-    if (node) setReady(true);
+    if (!node) return;
+    setReady(true);
+    // Where the year doesn't fit, start at the most recent months instead of the oldest
+    const scroller = node.querySelector?.(".react-activity-calendar__scroll-container");
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth;
   }, []);
 
   return (

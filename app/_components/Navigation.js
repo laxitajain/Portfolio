@@ -5,18 +5,18 @@ import NavMobile from "./NavMobile";
 export default function Navigation() {
   return (
     <nav className="z-10 text-xl">
-      <ul className="flex gap-16 items-center">
+      <ul className="flex md:gap-2 lg:gap-16 items-center">
         {navLinks.map((link) => (
-          <li className="hidden sm:block" key={link.to}>
+          <li className="hidden md:block" key={link.to}>
             <Link 
               href={link.to}
-              className="inline-flex h-10 px-4 py-2 hover:text-accent-20 transition-colors cursor-pointer items-center"
+              className="inline-flex h-10 px-4 py-2 whitespace-nowrap hover:text-accent-20 transition-colors cursor-pointer items-center"
             >
               {link.label}
             </Link>
           </li>
         ))}
-        <li className="mx-2 sm:hidden">
+        <li className="md:hidden">
           <NavMobile></NavMobile>
         </li>
       </ul>

@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 
 module.exports = {
+  // Hover styles only apply on devices that can hover, so they never "stick" after a tap
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,6 +10,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Phones and tablets, whatever their width
+        touch: { raw: "(hover: none)" },
+      },
       colors: {
         primary: {
           100: "#383851",
